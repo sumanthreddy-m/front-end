@@ -4,9 +4,9 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
+    "build": "node ./node_modules/@angular/cli/bin/ng build",
+    "watch": "node ./node_modules/@angular/cli/bin/ng build --watch --configuration development",
+    "test": "node ./node_modules/@angular/cli/bin/ng test",
     "serve:ssr:visitor-frontend-with-sec": "node dist/visitor-frontend-with-sec/server/server.mjs"
   },
   "private": true,

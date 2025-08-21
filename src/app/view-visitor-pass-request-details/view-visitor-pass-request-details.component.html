@@ -1,0 +1,34 @@
+<div class="visitor-pass-requests-container">
+  <h2>My Visitor Pass Requests</h2>
+  
+  <div *ngIf="visitorPassRequests.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Raised By</th>
+          <th>Type</th>
+          <th>Purpose</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let request of visitorPassRequests">
+          <td>{{ request.id }}</td>
+          <td>{{ request.raisedByEmployee }}</td>
+          <td>{{ request.visitorTypeId }}</td>
+          <td>{{ request.purposeOfVisit }}</td>
+          <td>{{ request.visitDate | date: 'short' }}</td>
+          <td>{{ request.requestStatus }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="visitorPassRequests.length === 0 && !errorMessage">
+    <p>No visitor pass requests found.</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+</div>

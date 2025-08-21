@@ -1,0 +1,64 @@
+body {
+    background: linear-gradient(135deg, #e3f2fd 25%, transparent 25%) -50px 0,
+                linear-gradient(225deg, #e3f2fd 25%, transparent 25%) -50px 0,
+                linear-gradient(315deg, #e3f2fd 25%, transparent 25%),
+                linear-gradient(45deg, #e3f2fd 25%, transparent 25%);
+    background-size: 100px 100px;
+    background-color: #f5f8fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .dashboard-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+  }
+  
+  .dashboard-container h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .nav-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .nav-btn {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 200px;
+  }
+  
+  .nav-btn:last-child {
+    background: linear-gradient(135deg, #007bff 25%, #0056b3 75%);
+  }
+  
+  .nav-btn:last-child:hover {
+    background: linear-gradient(135deg, #0056b3 25%, #003f88 75%);
+  }
+  
+  .nav-btn:first-child {
+    background: linear-gradient(135deg, #28a745 25%, #1e7e34 75%);
+  }
+  
+  .nav-btn:first-child:hover {
+    background: linear-gradient(135deg, #1e7e34 25%, #155d24 75%);
+  }
+  

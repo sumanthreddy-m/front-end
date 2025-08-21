@@ -1,0 +1,83 @@
+body {
+  background: linear-gradient(135deg, #e3f2fd 25%, transparent 25%) -50px 0,
+              linear-gradient(225deg, #e3f2fd 25%, transparent 25%) -50px 0,
+              linear-gradient(315deg, #e3f2fd 25%, transparent 25%),
+              linear-gradient(45deg, #e3f2fd 25%, transparent 25%);
+  background-size: 100px 100px;
+  background-color: #f5f8fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.create-visitor-pass-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+.create-visitor-pass-container h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.create-visitor-pass-container div {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.create-visitor-pass-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.create-visitor-pass-container input,
+.create-visitor-pass-container select {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  background-color: #f0f8ff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.readonly-input {
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.btn {
+  padding: 10px 20px;
+  margin-top: 20px;
+  font-size: 16px;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+
+.create-btn {
+  background: linear-gradient(135deg, #007bff 25%, #0056b3 75%);
+}
+
+.create-btn:hover {
+  background: linear-gradient(135deg, #0056b3 25%, #003f88 75%);
+}
+
+.error-message {
+  color: red;
+  text-align: center;
+  margin-top: 1em;
+  font-weight: bold;
+}

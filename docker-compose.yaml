@@ -1,0 +1,49 @@
+services:
+  
+  angular-frontend:
+    
+    build: .
+    container_name: angular-frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./dist/visitor-frontend-with-sec:/usr/share/nginx/html
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  backend:
+    image: visitor-pass-management-app
+    container_name: visitor-pass-management-1
+    ports:
+      - "4032:4032"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://database:3306/visitor_pass_management
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=Sumanth@123
+    depends_on:
+      - database
+    networks:
+      - app-network
+
+  database:
+    image: mysql:8.0
+    container_name: mysql-database
+    ports:
+      - "3308:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=Sumanth@123
+      - MYSQL_DATABASE=visitor_pass_management
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mysql-data:

@@ -1,0 +1,46 @@
+<div class="create-visitor-pass-container">
+  <h2>Create Visitor Pass</h2>
+  <form (ngSubmit)="createVisitorPass()">
+    <div>
+      <label for="raisedByEmployee">Raised By Employee:</label>
+      <input id="raisedByEmployee" [(ngModel)]="newRequest.raisedByEmployee" name="raisedByEmployee" required readonly class="readonly-input"/>
+    </div>
+    <div>
+      <label for="visitorTypeId">Visitor Type:</label>
+      <select id="visitorTypeId" [(ngModel)]="newRequest.visitorTypeId" name="visitorTypeId" required>
+        <option *ngFor="let visitorType of visitorTypes" [value]="visitorType.id">{{ visitorType.type }}</option>
+      </select>
+    </div>
+    <div>
+      <label for="purposeOfVisit">Purpose of Visit:</label>
+      <input id="purposeOfVisit" [(ngModel)]="newRequest.purposeOfVisit" name="purposeOfVisit" required />
+    </div>
+    <div>
+      <label for="visitDate">Visit Date:</label>
+      <input type="date" id="visitDate" [(ngModel)]="newRequest.visitDate" name="visitDate" required />
+    </div>
+    <div>
+      <label for="location">Location:</label>
+      <input id="location" [(ngModel)]="newRequest.location" name="location" required />
+    </div>
+    <div>
+      <label for="visitorName">Visitor Name:</label>
+      <input id="visitorName" [(ngModel)]="newRequest.visitorName" name="visitorName" required />
+    </div>
+    <div>
+      <label for="visitorAge">Visitor Age:</label>
+      <input id="visitorAge" type="number" [(ngModel)]="newRequest.visitorAge" name="visitorAge" required />
+    </div>
+    <div>
+      <label for="comingFrom">Coming From:</label>
+      <input id="comingFrom" [(ngModel)]="newRequest.comingFrom" name="comingFrom" required />
+    </div>
+    <div>
+      <label for="idProofs">ID Proofs:</label>
+      <input id="idProofs" type="file" (change)="onFileSelected($event)" multiple />
+    </div>
+    <button type="submit" class="btn create-btn">Create</button>
+  </form>
+  <div *ngIf="validationError" class="error-message">{{ validationError }}</div>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+</div>

@@ -1,0 +1,73 @@
+<div class="visitor-pass-requests-container">
+  <h2>Visitor Pass Requests</h2>
+  <div>
+    <label for="searchBy">Search By:</label>
+    <select id="searchBy" [(ngModel)]="searchBy" name="searchBy">
+      <option value="employeeName">Employee Name</option>
+      <option value="requestId">Request ID</option>
+      <option value="location">Location</option>
+    </select>
+  </div>
+  <div>
+    <label for="searchValue">Value:</label>
+    <input id="searchValue" [(ngModel)]="searchValue" name="searchValue" />
+  </div>
+  <button (click)="loadVisitorPassRequests()">Search</button>
+  
+  <table *ngIf="visitorPassRequests.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Raised By</th>
+        <th>Type</th>
+        <th>Purpose</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let request of visitorPassRequests">
+        <td>{{ request.id }}</td>
+        <td>{{ request.raisedByEmployee }}</td>
+        <td>{{ request.visitorTypeId }}</td>
+        <td>{{ request.purposeOfVisit }}</td>
+        <td>{{ request.visitDate | date: 'short' }}</td>
+        <td>{{ request.requestStatus }}</td>
+        <td>
+          <button (click)="viewRequestDetails(request)">View Details</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div *ngIf="selectedRequest">
+    <h3>Request Details</h3>
+    <p><strong>ID:</strong> {{ selectedRequest.id }}</p>
+    <p><strong>Raised By:</strong> {{ selectedRequest.raisedByEmployee }}</p>
+    <p><strong>Type:</strong> {{ selectedRequest.visitorTypeId }}</p>
+    <p><strong>Purpose:</strong> {{ selectedRequest.purposeOfVisit }}</p>
+    <p><strong>Date:</strong> {{ selectedRequest.visitDate | date: 'short' }}</p>
+    <p><strong>Status:</strong> {{ selectedRequest.requestStatus }}</p>
+    <p><strong>Location:</strong> {{ selectedRequest.location }}</p>
+    <p><strong>Visitor Name:</strong> {{ selectedRequest.visitorName }}</p>
+    <p><strong>Visitor Age:</strong> {{ selectedRequest.visitorAge }}</p>
+    <p><strong>Coming From:</strong> {{ selectedRequest.comingFrom }}</p>
+    <p><strong>ID Proofs:</strong></p>
+    <ul>
+      <li *ngFor="let idProof of selectedRequest.idProofs">
+        {{ idProof.IDProofType }}: {{ idProof.IDProofNo }} (<a [href]="idProof.IDProofURL">View</a>)
+      </li>
+    </ul>
+    <div>
+      <button (click)="approveRequest(selectedRequest.id)">Approve</button>
+      <button (click)="toggleRejectReasonInput()">Reject</button>
+    </div>
+    <div *ngIf="showRejectionReasonInput">
+      <input [(ngModel)]="rejectionReason" placeholder="Enter rejection reason" />
+      <button (click)="rejectRequest(selectedRequest.id)">Submit Rejection</button>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+</div>

@@ -1,0 +1,90 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.home-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+header h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+main {
+  margin-top: 20px;
+}
+
+.service-description h2 {
+  font-size: 20px;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.service-description p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.features h3 {
+  font-size: 18px;
+  color: #28a745;
+  margin-bottom: 10px;
+}
+
+.features ul {
+  list-style: none;
+  padding: 0;
+}
+
+.features li {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 16px;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 150px;
+}
+
+.login-btn {
+  background: linear-gradient(135deg, #007bff 25%, #0056b3 75%);
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, #0056b3 25%, #003f88 75%);
+}
+
+.signup-btn {
+  background: linear-gradient(135deg, #28a745 25%, #1e7e34 75%);
+}
+
+.signup-btn:hover {
+  background: linear-gradient(135deg, #1e7e34 25%, #155d24 75%);
+}
